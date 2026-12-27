@@ -1,0 +1,63 @@
+{
+  "name": "siakad-s2-mhki-desktop",
+  "version": "1.0.0",
+  "description": "Aplikasi Desktop Windows (.exe) Resmi Portal SIAKAD Pascasarjana (S2) MHKI \u2014 Institut Agama Islam Nurul Iman",
+  "main": "src/main.js",
+  "author": "Program Pascasarjana S2 MHKI \u2014 IAI Nurul Iman Parung Bogor",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ac.id.iaini.mhki.siakad.desktop",
+    "productName": "SIAKAD S2 MHKI",
+    "copyright": "Copyright \u00a9 2026 Pascasarjana MHKI IAI Nurul Iman",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "config.json",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SIAKAD S2 MHKI",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "SIAKAD-S2-MHKI-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "SIAKAD-S2-MHKI-Portable-${version}.${ext}"
+    }
+  }
+}
